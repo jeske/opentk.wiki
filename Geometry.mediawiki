@@ -1,0 +1,13 @@
+These pages of the book discuss how to define, reference and draw geometric Objects using OpenGL.
+
+Focus is on storing the Geometry directly in Vertex Buffer Objects (VBO), for using Immediate Mode please refer to the <a href="http://www.glprogramming.com/red">red book</a>.
+
+* [[The Vertex]]
+** [[Vertex Buffer Objects]]
+** [[Attribute Offsets and Strides]]
+** [[Vertex Arrays]]
+* [[Vertex Array Objects]]
+* [[Geometric Primitive Types]]
+* [[Drawing]]
+** [[Drawing Optimizations]]
+* [[OpenTK's procedural objects]]
