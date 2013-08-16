@@ -1,0 +1,14 @@
+In order to use OpenGL functions, your System requires <a href="http://www.opentk.com/doc/chapter/1/troubleshooting">appropriate drivers</a> for hardware acceleration.
+
+The <a href="http://www.glprogramming.com/red/">OpenGL Programming Guide</a> is a book written by Silicon Graphics engineers and will introduce the reader into graphics programming. It is highly recommended you take a look at this resource to learn about the essential concepts in OpenGL.
+
+These pages are more focused about OpenTK specific changes to the C API, and how to use OpenTK.Utility classes to assist with some common tasks.
+
+Todo: Missing Pages
+<ul>
+<li>window-related, etc. (brings the reader to the level of a Quickstart Template)</li>
+<li>GLSL related changes.</li>
+<li>OpenTK.Utility related</li>
+</ul>
+
+
