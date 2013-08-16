@@ -1,0 +1,32 @@
+Vertex Arrays were removed from OpenGL in version 3.1. <a href="/doc/chapter/2/opengl/geometry/vbo">Vertex Buffer Objects</a> are the recommended alternative, since they are both faster and safer.
+
+This is the correct way to use Vertex Arrays in .Net (pseudocode):
+<pre>
+struct Vertex
+{
+    public Vector3 Position;
+    public Vector2 TexCoord;
+}
+
+Vertex[] vertices = new Vertex[100];
+
+unsafe
+{
+    fixed (float* pvertices = vertices)
+    {
+        GL.VertexPointer(3, VertexPointerType.Float, BlittableValueType.StrideOf(vertices), pvertices);
+        GL.TexCoordPointer(2, VertexPointerType.Float, BlittableValueType.StrideOf(vertices), pvertices + sizeof(Vector3));
+        GL.DrawArrays(BeginMode.Triangles, 0, vertices.Length);
+        GL.Finish();    // Force OpenGL to finish rendering while the arrays are still pinned.
+    }
+}
+</pre>
+
+Vertex Arrays use <i>client storage</i>, because they are stored in system memory (not video memory). Since .Net is a Garbage Collected environment, the arrays must remain <a href="http://msdn2.microsoft.com/en-us/library/f58wzh21(VS.80).aspx">pinned</a> until the <code>GL.DrawArrays()</code> or <code>GL.DrawElements()</code> call is complete.
+
+If the arrays are unpinned prematurely, they may be moved or collected by the Garbage Collector before the draw call finishes. This will lead to random access violation exceptions and corrupted rendering, issues which can be difficult to trace.
+
+Due to the asynchronous nature of OpenGL, <code>GL.Finish()</code> must be used to ensure that rendering is complete before the arrays are unpinned. However, this call introduces a sync point between the CPU and GPU, which can significantly degrade performance.
+
+[[Vertex Buffer Objects]] and Display Lists use <i>server storage</i> (video memory) which does not suffer from this issue. Given the improved performance and safety of server storage, it is recommended to avoid Vertex Arrays completely.
+
