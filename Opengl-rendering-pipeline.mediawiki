@@ -1,0 +1,22 @@
+<img src="http://www.opentk.com/files/OpenGL%20machine%20diagram%20v2.png" align=left />
+
+Rendering works by projecting 3-dimensional objects to a 2-dimensional plane, so they can be displayed on a screen. In modern OpenGL the 3D objects are read from Vertex Buffer Objects (<a href="http://www.opentk.com/doc/chapter/2/opengl/geometry/vbo">VBO</a>) and the resulting image is written to a <a href="http://en.wikipedia.org/wiki/Framebuffer">framebuffer</a>. This page will cover the pipeline operations involved between input and output.
+
+
+Some of the steps involved are fully programmable (namely: Vertex, Geometry and Fragment Shader) while the rest is hardwired. However even the hardwired logic can be manipulated by setting OpenGL's state machine's toggles, which are shown in the diagram and described in detail in the <a href="http://www.opengl.org/documentation/">OpenGL specification</a>.
+
+
+In order to begin drawing, A Vertex and Fragment Shader are required and OpenGL must know about the 3D object, which is done by using VBO (and optionally <a href="http://www.opentk.com/doc/graphics/vertex-array-objects">VAO</a>).
+
+
+The Vertex Shader is responsible for transforming each <a href="http://www.opentk.com/doc/chapter/2/opengl/geometry/vertex">Vertex</a> from Object Coordinates into Clip Coordinates.
+The primitive assembly will use the resulting Clip Coordinates to create <a href="http://www.opentk.com/doc/chapter/2/opengl/geometry/primitives">geometric primitives</a>, which are then divided by the vertex' w-component (perspective divide) and clipped against the [-1.0..+1.0] range of normalized device-coordinate space (NDC).
+As a final step, the viewport application will offset&scale the normalized device-coordinates to window coordinates.
+
+
+The resulting transformed geometric primitive types can now be rasterized into fragments. Each fragment receives interpolated vertex shader data from the primitive it belongs to, which is at least position and depth. The fragment shader's output must be either gl_FragColor, gl_FragData[] or set by GL.BindFragDataLocation(). This output is called a "fragment", which is a candidate to become a <a href="http://en.wikipedia.org/wiki/Pixel">pixel</a> in the framebuffer. Before this can happen, the fragment muss pass a series of tests called the <a href="http://www.opentk.com/doc/chapter/2/opengl/fragment-ops">Fragment Operations</a>.
+
+
+There is one noteworthy special case found in some modern hardware. The functionality is called "Early-Z" or <a href="http://en.wikipedia.org/wiki/HyperZ">"HyperZ"</a>. After rasterization of the primitive, the resulting Z is used to discard fragments even before the fragment shader is executed. This functionality is not exposed to OpenGL and works behind the scenes. In the diagram to the left, it would belong between the Triangle, Line or Point rasterization, and the fragment shader.
+
+Also note: This diagram targets the OpenGL 3.2 pipeline, but contains a few commands which belong to the ARB_compatibility extension and may be unavailable.
