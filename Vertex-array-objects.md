@@ -1,4 +1,4 @@
-Vertex Array Objects (abbreviation: VAO) are storing vertex attribute setup and [[VBO]] related state. This allows to reduce the number of OpenGL calls when drawing from VBOs, because all attribute declaration and pointer setup only needs to be done once (ideally at initialization time) and is afterwards stored in the VAO for later re-use. 
+Vertex Array Objects (abbreviation: VAO) are storing vertex attribute setup and [[VBO|Vertex Buffer Objects]] related state. This allows to reduce the number of OpenGL calls when drawing from VBOs, because all attribute declaration and pointer setup only needs to be done once (ideally at initialization time) and is afterwards stored in the VAO for later re-use. 
 
 But before a VAO can be bound, a handle must be generated:
 
