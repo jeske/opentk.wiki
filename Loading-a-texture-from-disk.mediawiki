@@ -1,0 +1,34 @@
+Before going into technical details about textures in the graphics pipeline, it is useful to know how to actually <i>load</i> a texture into OpenGL.
+
+A simple way to achieve this is to use the <tt>System.Drawing.Bitmap</tt> class (<a href="http://msdn.microsoft.com/en-us/library/system.drawing.bitmap.aspx">MSDN documentation</a>). This class can decode BMP, GIF, EXIG, JPG, PNG and TIFF images into system memory, so the only thing we have to do is send the decoded data to OpenGL. Here is how:
+<pre>
+using System.Drawing;
+using System.Drawing.Imaging;
+using OpenTK.Graphics.OpenGL;
+
+static int LoadTexture(string filename)
+{
+    if (String.IsNullOrEmpty(filename))
+        throw new ArgumentException(filename);
+
+    int id = GL.GenTexture();
+    GL.BindTexture(TextureTarget.Texture2D, id);
+
+    Bitmap bmp = new Bitmap(filename);
+    BitmapData bmp_data = bmp.LockBits(new Rectangle(0, 0, bmp.Width, bmp.Height), ImageLockMode.ReadOnly, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+
+    GL.TexImage2D(TextureTarget.Texture2D, 0, PixelInternalFormat.Rgba, bmp_data.Width, bmp_data.Height, 0,
+        OpenTK.Graphics.OpenGL.PixelFormat.Bgra, PixelType.UnsignedByte, bmp_data.Scan0);
+
+    bmp.UnlockBits(bmp_data);
+
+    // We haven't uploaded mipmaps, so disable mipmapping (otherwise the texture will not appear).
+    // On newer video cards, we can use GL.GenerateMipmaps() or GL.Ext.GenerateMipmaps() to create
+    // mipmaps automatically. In that case, use TextureMinFilter.LinearMipmapLinear to enable them.
+    GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMinFilter, (int)TextureMinFilter.Linear);
+    GL.TexParameter(TextureTarget.Texture2D, TextureParameterName.TextureMagFilter, (int)TextureMagFilter.Linear);
+
+    return id;
+}
+</pre>
+Now you can bind this texture id to a sampler (with <tt>GL.Uniform1</tt>) and use it in your shaders. If you are not using shaders, you should enable texturing (with <tt>GL.Enable</tt>) and bind the texture (<tt>GL.BindTexture</tt>) prior to rendering.
