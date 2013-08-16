@@ -4,18 +4,17 @@ The <a href="http://www.glprogramming.com/red/">OpenGL Programming Guide</a> is 
 
 These pages are more focused about OpenTK specific changes to the C API, and how to use OpenTK.Utility classes to assist with some common tasks.
 
-Todo: Missing Pages
-<ul>
-<li>window-related, etc. (brings the reader to the level of a Quickstart Template)</li>
-<li>GLSL related changes.</li>
-<li>OpenTK.Utility related</li>
-</ul>
+* [[The GraphicsContext class]]
+* [[Textures]]
+* [[Frame Buffer Objects]] (FBO)
+* [[Geometry]]
+* [[OpenGL rendering pipeline]]
+* [[Fragment Operations]]
+* [[How to save an OpenGL rendering to disk]]
+* [[How to render text using OpenGL]]
 
-* The GraphicsContext class
-* Textures
-* Frame Buffer Objects (FBO)
-* Geometry
-* OpenGL rendering pipeline
-* Fragment Operations
-* How to save an OpenGL rendering to disk
-* How to render text using OpenGL
+
+* Todo: Missing Pages
+** window-related, etc. (brings the reader to the level of a Quickstart Template)
+** GLSL related changes.
+** OpenTK.Utility related
