@@ -49,7 +49,7 @@ If there occured any error while loading, the loader will return "0" in this par
 This parameter is used to identify what was loaded, currently it can return "Invalid", "Texture2D" or "TextureCube".
 
 <strong>Example Usage</strong>
-<code>
+<pre>
 TextureTarget ImageTextureTarget;
 int ImageTextureHandle;
 ImageDDS.LoadFromDisk( @"YourTexture.dds", true, out ImageTextureHandle, out ImageTextureTarget );
@@ -65,7 +65,7 @@ if ( MipMapCount == 0 ) // if no MipMaps are present, use linear Filter
   GL.TexParameter( ImageTextureTarget, TextureParameterName.TextureMinFilter, (int) TextureMinFilter.Linear );
 else // MipMaps are present, use trilinear Filter
   GL.TexParameter( ImageTextureTarget, TextureParameterName.TextureMinFilter, (int) TextureMinFilter.LinearMipmapLinear );
-</code>
+</pre>
 
 
 Remember that you must first GL.Enable the states Texture2D or TextureCube, before using the Texture in drawing.
