@@ -1,0 +1,159 @@
+<b>[Introduction]</b>
+
+The <code>OpenTK.Graphics.GraphicsContext</code> is a cross-platform wrapper around an <i>OpenGL context</i>. The context routes your OpenGL commands to the hardware driver for execution - which means you cannot use any OpenGL commands without a valid <code>GraphicsContext</code>.
+
+<b>[Constructors]</b>
+
+OpenTK creates a <code>GraphicsContext</code> automatically as part of the <code>GameWindow</code> and <code>GLControl</code> classes:
+<ul>
+ <li>You can specify the desired <code>GraphicsMode</code> of the context using the <code>mode</code> parameter. Use <code>GraphicsMode.Default</code> to set a default, compatible mode or specify the color, depth, stencil and anti-aliasing level manually.</li>
+ <li>You can specify the OpenGL version you wish to use through the <code>major</code> and <code>minor</code> parameters. As per the OpenGL specs, the context will use the highest version that is <i>compatible</i> with the version you specified. The default values are 1 and 0 respectively, resulting in a 2.1 context.</li>
+ <li>You can request an embedded (ES) context by specifying <code>GraphicsContextFlags.Embedded</code> to the <code>flags</code> parameter. The default value will construct a desktop (regular OpenGL) context.</li>
+ <li>If you are creating the context manually, you must specify a valid <code>IWindowInfo</code> instance to the <code>window</code> parameter (see below). This is the default window the <code>GraphicsContext</code> will draw on and can be modified later using the <code>MakeCurrent</code> method.</li>
+</ul>
+Examples:
+
+<pre>
+// Creates a 1.0-compatible GraphicsContext with GraphicsMode.Default
+GameWindow window = new GameWindow();
+
+// Creates a 3.0-compatible GraphicsContext with 32bpp color, 24bpp depth
+// 8bpp stencil and 4x anti-aliasing.
+GLControl control = new GLControl(new GraphicsMode(32, 24, 8, 4), 3, 0);
+</pre>
+
+Sometimes, you might wish to create a second context for your application. A typical use case is for background loading of resources. This is very simple to achieve:
+<pre>
+// The new context must be created on a new thread
+// (see remarks section, below)
+// We need to create a new window for the new context.
+// Note 1: new windows remain invisible unless you call
+//         INativeWindow.Visible = true or IGameWindow.Run()
+// Note 2: invisible windows fail the pixel ownership test.
+//         This means that the contents of the front buffer are undefined, i.e.
+//         you cannot use an invisible window for offscreen rendering.
+//         You will need to use a framebuffer object, instead.
+// Note 3: context sharing will fail if the main context is in use.
+// Note 4: this code can be used as-is in a GLControl or GameWindow.
+
+EventWaitHandle context_ready = new EventWaitHandle(false, EventResetMode.AutoReset);
+Context.MakeCurrent(null);
+
+Thread thread = new Thread(() =>
+{
+    INativeWindow window = new NativeWindow();
+    IGraphicsContext context = new GraphicsContext(GraphicsMode.Default, window.WindowInfo);
+    context.MakeCurrent(window.WindowInfo);
+
+    while (window.Exists)
+    {
+         window.ProcessEvents();
+
+         // Perform your processing here
+
+         Thread.Sleep(1); // Limit CPU usage, if necessary
+    }
+});
+thread.IsBackground = true;
+thread.Start();
+
+context_ready.WaitOne();
+MakeCurrent();
+</pre>
+
+If necessary, you can also instantiate a <code>GraphicsContext</code> manually. For this, you will need to provide an amount of platform-specific information, as indicated below:
+<pre>
+using OpenTK.Graphics;
+using OpenTK.Platform;
+using Config = OpenTK.Configuration;
+using Utilities = OpenTK.Platform.Utilities;
+ 
+// Create an IWindowInfo for the window we wish to render on.
+// handle - a Win32, X11 or Carbon window handle
+// display - the X11 display connection
+// screen - the X11 screen id
+// root - the X11 root window
+// visual - the desired X11 visual for the window
+IWindowInfo wi = null;
+if (Config.RunningOnWindows)
+    wi = Utilities.CreateWindowsWindowInfo(handle);
+else if (Config.RunningOnX11)
+    wi = Utilities.CreateX11WindowInfo(display, screen, handle, root, visual);
+else if (Config.RunningOnMacOS)
+    wi = Utilities.CreateMacOSCarbonWindowInfo(handle, false, false);
+
+// Construct a new IGraphicsContext using the IWindowInfo from above.
+IGraphicsContext context = new GraphicsContext(GraphicsMode.Default, wi);
+</pre>
+
+Finally, it is possible to instantiate a 'dummy' GraphicsContext for any OpenGL context created outside of OpenTK. This allows you to use OpenTK.Graphics with windows created through SDL or other libraries:
+
+<pre>
+// The 'external' context has to be current on the calling thread:
+GraphicsContext context = GraphicsContext.CreateDummyContext();
+</pre>
+
+A common use-case is integration of OpenGL 3.x through OpenTK.Graphics into an existing application.
+
+<b>[Remarks]</b>
+
+A single GraphicsContext may be <i>current</i> on a single thread at a time. All OpenGL commands are routed to the context which is current on the calling thread - issuing OpenGL commands from a thread without a current context may result in a <code>GraphicsContextMissingException</code>. This is a safeguard placed by OpenTK: under normal circumstances, you'd get an abrupt and unexplained crash.
+
+<b>[Methods]</b>
+<ul>
+<li><b>MakeCurrent</b>
+
+You can use the <code>MakeCurrent()</code> instance method <b>to make a context current</b> on the calling thread. If a context is already current on this thread, it will be replaced and made non-current. A single context may be current on a single thread at any moment - trying to make it current on two or more threads will result in an error. You can make a context non-current by calling <code>MakeCurrent(null)</code> on the correct thread.
+
+To retrieve the current context use the <code>GraphicsContext.CurrentContext</code> static property.
+
+If you wish to use OpenGL on multiple threads, you can either:
+<ul>
+ <li>create one OpenGL context for each thread, or</li>
+ <li>use <code>MakeCurrent()</code> to make move a single context between threads.</li>
+</ul>
+Both alternatives can be quite complicated to implement correctly. For this reason, it is usually advisable to restrict all OpenGL commands to a single thread, typically your main application thread, and use asynchronous method calls to invoke OpenGL from different threads. The <code>GLControl</code> provides the <code>GLControl.BeginInvoke()</code> method to simplify asynchronous method calls from secondary threads to the main <code>System.Windows.Forms.Application</code> thread. The <code>GameWindow</code> does not provide a similar API.
+
+To use multiple contexts on a single thread, call MakeCurrent to select the correct context prior to any OpenGL commands. For example, if you have two GLControls on a single form, you must call MakeCurrent() on the correct GLControl for each Load, Resize or Paint event.
+
+<code>GLControl.MakeCurrent()</c> and <code>GameWindow.MakeCurrent()</c> are instance methods that simplify the handling of contexts.</li>
+
+<li><b>SwapBuffers</b>
+
+OpenTK creates <b>double-buffered contexts</b> by default. Single-buffered contexts are considered deprecated, since they do not work correctly with compositors found on modern operating systems.
+
+A double-buffered context offers two color buffers: a "back" buffer, where all rendering takes place, and a "front" buffer which is displayed to the user. The <code>SwapBuffers()</code> method "swaps" the front and back buffers and displays the result of the rendering commands to the user. The contents of the new back buffer are undefined after the call to <code>SwapBuffers()</code>.
+
+The typical rendering process looks similar to this:
+<pre>
+// Clear the back buffer.
+GL.Clear(ClearBufferMask.ColorBufferBit | ClearBufferMask.DepthBufferBit);
+
+// Issue rendering commands, like GL.DrawElements
+
+// Display the final rendering to the user
+GraphicsContext.CurrentContext.SwapBuffers();
+</pre>
+
+Note that caching the current context will be more efficient than retrieving it through <tt>GraphicsContext.CurrentContext</tt>. For this reason, both <tt>GameWindow</tt> and <tt>GLControl</tt> use a cached <tt>GraphicsContext</tt> for efficiency.
+</li>
+
+</ul>
+
+<b>[Stereoscopic rendering]</b>
+
+You can create a <tt>GraphicsContext</tt> that supports <b>stereoscopic rendering</b> (also known as "quad-buffer stereo"), by setting the <tt>stereo</tt> parameter to <tt>true</tt> in the context constructor. <tt>GameWindow</tt> and <tt>GLControl</tt> also offer this parameter in their constructors.
+
+Contexts that support quad-buffer stereo distinguish the back and front buffers between "left" and "right" buffer. In other words, the context contains four distinct color buffers (hence the name): back-left, back-right, front-left and front-right. Check out the stereoscopic rendering page for more information (<i>[Todo: add article and link]</i>).
+
+Please note that quad-buffer stereo is typically not supported on consumer video cards. You will need a workstation-class video card, like Ati's FireGL/FirePro or Nvidia's Quadro series, to enable stereo rendering. Trying to enable stereo rendering on consumer video cards will typically result in a context without stereo capabilities.
+
+<b>[Accessing internal information]</b>
+
+<code>GraphicsContext</code> hides an amount of low-level, implementation-specific information behind the <code>IGraphicsContextInternal</code> interface. This information includes the raw context handle, the platform-specific <code>IGraphicsContext</code> implementation and methods to initialize OpenGL entry points (<code>GetAddress()</code> and <code>LoadAll()</code>).
+
+To access this information, cast your <code>GraphicsContext</code> to <code>IGraphicsContextInternal</code>:
+<pre>
+IntPtr raw_context_handle = (my_context as IGraphicsContextInternal).Context.Handle;
+IntPtr function_address = (my_context as IGraphicsContextInternal).GetAddress("glGenFramebufferEXT");
+</pre>
