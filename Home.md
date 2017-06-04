@@ -1,4 +1,4 @@
-> imported from OpenTK.com wiki
+> imported from (OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20160815084306/http://www.opentk.com/doc)
 
 Welcome and thanks for using the Open Toolkit library!
 
@@ -14,7 +14,7 @@ It is our hope that the time invested reading this book will be paid back in ful
 * Chapter 3: [[OpenTK.Math]]
 * Chapter 4: [[OpenTK.Graphics (OpenGL and ES)]]
 
-> the rest not imported
+> the rest not imported (yet)
 
 * Chapter 5: [[OpenTK.Audio (OpenAL)]]
 * Chapter 6: [[OpenTK.Compute (OpenCL)]]
