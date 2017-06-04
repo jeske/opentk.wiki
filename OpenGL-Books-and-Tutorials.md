@@ -1,7 +1,7 @@
 ### OpenGL related Books
 
 * [OpenGL 'red book'](http://www.glprogramming.com/red/) (start here when in doubt) 
-* [OpenGL Programming Guide for Mac OS X](https://developer.apple.com/documentation/GraphicsImaging/Conceptual/OpenGL-MacProgGuide/opengl_intro/chapter_1_section_1.html)
+* [OpenGL Programming Guide for Mac OS X](https://web.archive.org/web/20110531113415/http://developer.apple.com/library/mac/#/web/20110605062759/http://developer.apple.com/library/mac/documentation/GraphicsImaging/Conceptual/OpenGL-MacProgGuide/opengl_intro/opengl_intro.html)
 * [Programming with OpenGL: Advanced Rendering](http://www.opengl.org/resources/code/samples/advanced/)
 * [GPU Gems 1](http://developer.nvidia.com/object/gpu_gems_home.html)
 * [GPU Gems 2](http://developer.nvidia.com/object/gpu_gems_2_home.html)
