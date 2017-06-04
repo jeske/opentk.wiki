@@ -1,1 +1,0 @@
-See the [OpenTK doxygen reference](http://jeske.github.io/opentkr-doxygen/html/index.html)
