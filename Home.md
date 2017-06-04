@@ -1,4 +1,4 @@
-> imported from (OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20160815084306/http://www.opentk.com/doc)
+> imported from [OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20160815084306/http://www.opentk.com/doc)
 
 Welcome and thanks for using the Open Toolkit library!
 
