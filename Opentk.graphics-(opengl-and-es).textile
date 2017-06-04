@@ -15,7 +15,7 @@ These pages are more focused about OpenTK specific changes to the C API, and how
 * [[How to render text using OpenGL]]
 
 
-* Todo: Missing Pages
+* Todo:
 ** window-related, etc. (brings the reader to the level of a Quickstart Template)
 ** GLSL related changes.
 ** OpenTK.Utility related
