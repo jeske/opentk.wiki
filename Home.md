@@ -1,4 +1,4 @@
-> imported from [OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20150923092918/http://www.opentk.com/doc)
+> WIP import from [OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20150923092918/http://www.opentk.com/doc)
 
 Also see the [OpenTK Doxygen Documentation](http://jeske.github.io/opentkr-doxygen/html/)
 
