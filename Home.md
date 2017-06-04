@@ -21,7 +21,7 @@ It is our hope that the time invested reading this book will be paid back in ful
 * Chapter 8: [[Advanced Topics]]
 * Chapter 9: [[Hacking OpenTK]]
 * Appendix 1: [[Frequently asked questions]]
-* Appendix 2: [Function Reference](http://jeske.github.io/opentkr-doxygen/html/index.html)
+* Appendix 2: [Function Reference @ jeske.github.io](http://jeske.github.io/opentkr-doxygen/html/index.html)
 * Appendix 3: [[The project database]]
 * Appendix 4: [[Links]]
 * Appendix 5: [[Translations]]
