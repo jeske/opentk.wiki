@@ -10,6 +10,7 @@ These pages are more focused about OpenTK specific changes to the C API, and how
 * [[Geometry]]
 * [[OpenGL rendering pipeline]]
 * [[Fragment Operations]]
+* [[How to check if an OpenGL extension is supported]]
 * [[How to save an OpenGL rendering to disk]]
 * [[How to render text using OpenGL]]
 
