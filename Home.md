@@ -1,4 +1,4 @@
-(imported from OpenTK.com wiki)
+> imported from OpenTK.com wiki
 
 Welcome and thanks for using the Open Toolkit library!
 
@@ -13,6 +13,9 @@ It is our hope that the time invested reading this book will be paid back in ful
 * Chapter 2: [[Introduction to OpenTK]]
 * Chapter 3: [[OpenTK.Math]]
 * Chapter 4: [[OpenTK.Graphics (OpenGL and ES)]]
+
+> the rest not imported
+
 * Chapter 5: [[OpenTK.Audio (OpenAL)]]
 * Chapter 6: [[OpenTK.Compute (OpenCL)]]
 * Chapter 7: [[OpenTK.Input]]
