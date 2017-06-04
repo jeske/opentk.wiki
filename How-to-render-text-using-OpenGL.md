@@ -73,10 +73,10 @@ GL.Enable(EnableCap.Blend);
 GL.BlendFunc(BlendingFactorSrc.One, BlendingFactorDst.OneMinusSourceAlpha);
  
 GL.Begin(BeginMode.Quads);
-GL.TexCoord(0f, 1f); GL.Vertex2(0f, 0f));
-GL.TexCoord(1f, 1f); GL.Vertex2(1f, 0f));
-GL.TexCoord(1f, 0f); GL.Vertex2(1f, 1f));
-GL.TexCoord(0f, 0f); GL.Vertex2(0f, 1f));
+GL.TexCoord(0f, 1f); GL.Vertex2(0f, 0f);
+GL.TexCoord(1f, 1f); GL.Vertex2(1f, 0f);
+GL.TexCoord(1f, 0f); GL.Vertex2(1f, 1f);
+GL.TexCoord(0f, 0f); GL.Vertex2(0f, 1f);
 GL.End();
 
 ```
