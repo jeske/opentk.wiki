@@ -1,6 +1,6 @@
 > imported from [OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20150923092918/http://www.opentk.com/doc)
 
-Also see the (OpenTK Doxygen Documentation](http://jeske.github.io/opentkr-doxygen/html/)
+Also see the [OpenTK Doxygen Documentation](http://jeske.github.io/opentkr-doxygen/html/)
 
 Welcome and thanks for using the Open Toolkit library!
 
