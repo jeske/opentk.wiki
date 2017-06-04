@@ -57,4 +57,4 @@ if (extensions.ContainsKey("GL_EXT_framebuffer_object") {
 }
 ```
 
-More information can be found at [[Get Context Info]]
+More information can be found at [[https://www.opengl.org/wiki/Get_Context_Info]]
