@@ -1,5 +1,7 @@
 > imported from [OpenTK.com wiki via Wayback machine](https://web.archive.org/web/20150923092918/http://www.opentk.com/doc)
 
+Also see the (OpenTK Doxygen Documentation](http://jeske.github.io/opentkr-doxygen/html/)
+
 Welcome and thanks for using the Open Toolkit library!
 
 This manual will guide you through the necessary steps to develop a project with OpenTK. You will learn how to setup a new project, how to successfully use the tools provided by OpenTK and, finally, how to distribute your project to your end-users. You will also find information on writing performing code and maintaining cross-platform compatibility.
