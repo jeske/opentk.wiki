@@ -86,7 +86,8 @@ OpenGL 2.0 and later supports separate equations for the RGB components and the 
 #### GL.BlendColor
 
 The command GL.BlendColor( R, G, B, A ) is used to specify a constant color that can be used by GL.BlendFunc(). For the scope of this page it is used to define the variable Color4 ConstantColor;.
-GL.BlendFunc
+
+#### GL.BlendFunc
 
 The command GL.BlendFunc( src, dest ) is used to select the SourceFactor (src) and DestinationFactor (dest) in the above equation. By default, SourceFactor is set to BlendingFactorSrc.One and DestinationFactor is BlendingFactorDest.Zero, which gives the same result as if blending were disabled.
 
