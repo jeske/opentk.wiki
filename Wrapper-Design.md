@@ -13,7 +13,7 @@ The bindings are generated through an automated binding generator, which convert
 
 Official API specifications:
 
-OpenGL: http://www.opengl.org/registry
-OpenGL ES: http://www.khronos.org/registry/gles/
-OpenAL: http://connect.creativelabs.com/openal/Downloads/Forms/AllItems.aspx
-OpenCL: http://www.khronos.org/registry/cl/
+* OpenGL: http://www.opengl.org/registry
+* OpenGL ES: http://www.khronos.org/registry/gles/
+* OpenAL: http://connect.creativelabs.com/openal/Downloads/Forms/AllItems.aspx
+* OpenCL: http://www.khronos.org/registry/cl/
