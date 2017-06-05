@@ -79,4 +79,4 @@
     * [[Programming links]]
     * [[Tools & Utilities]]
     * [[Tutorials]]
-Appendix 5: Translations
+* Appendix 5: Translations
