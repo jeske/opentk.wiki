@@ -7,24 +7,18 @@ OpenTK requires these components installed:
 Below are links for your convenience. Note: Many of those sites require Javascript enabled to function.
 
 ### Mono
-Novell (Linux, Mac & Windows) http://www.go-mono.com/mono-downloads/download.html
+Mono Project (Linux, Mac & Windows) - [Download](http://www.mono-project.com/download/)
 ### Microsoft CLR 
-Microsoft (Windows) http://www.microsoft.com/downloads/details.aspx?displaylang=en&FamilyID=...
+Microsoft (Windows) - [Download](https://www.microsoft.com/net/download)
 ### OpenAL
-Note: It doesn't matter what brand your soundcard is, just chose the proper Operating System.
-* Creative Labs (Mac & Windows) http://www.openal.org/downloads.html
-* Direct link to download page for Windows: http://connect.creativelabs.com/developer/Wiki/OpenAL%20Installer%20for%...
-* Strangesoft (Linux) http://kcat.strangesoft.net/openal.html
-###OpenGL
-* ATi (Linux, Mac & Windows) http://ati.amd.com/support/driver.html
-* NVIDIA (Linux & Windows) http://www.nvidia.com/Download/index.aspx?lang=en-us
-* Intel (Windows) http://downloadcenter.intel.com/
-* Intel (Linux) http://intellinuxgraphics.org/download.html
-* Mesa 3D (software rendering) http://sourceforge.net/project/showfiles.php?group_id=3
+OpenAL.org - [Download](http://openal.org/downloads/)
+### OpenGL
+* ATI/AMD - [Download](http://support.amd.com/en-us/download)
+* NVIDIA - [Download](http://www.nvidia.com/Download/index.aspx)
+* Intel - [Download](http://www.intel.com/content/www/us/en/support/graphics-drivers.html) 
+* Mesa 3D (software rendering) - [Download](https://www.mesa3d.org/)
 
-If you have a laptop with an Nvidia card, you can obtain updated drivers through: http://www.laptopvideo2go.com
-
-Last edit of the links: March 2008
+Last edit of the links: June 2017
 
 Tags for searches:
 
