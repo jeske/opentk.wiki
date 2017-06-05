@@ -60,7 +60,7 @@
   * Chapter 8: [[Advanced Topics]]
     * [[Vertex Cache Optimizations]]
     * [[Garbage Collection Performance]]
-    * [[GC & OpenGL (work in progress)]]
+    * [[GC & OpenGL]] (work in progress)
     * [[Uniform Buffer Objects (UBO) using the std140 layout specification]]
   * Chapter 9: [[Hacking OpenTK]]
     * [[Project Structure]]
