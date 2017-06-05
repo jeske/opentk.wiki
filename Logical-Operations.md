@@ -5,8 +5,8 @@ If Logic Op is enabled, OpenGL behaves as if Blending is disabled regardless whe
 In order to apply the Logicial Operation, use EnableCap.ColorLogicOp
 
 ```C#
-GL.Enable EnableCap.ColorLogicOp ;
-GL.Disable EnableCap.ColorLogicOp ; // default
+GL.Enable(EnableCap.ColorLogicOp);
+GL.Disable(EnableCap.ColorLogicOp); // default
 ```
 
 > Note: If you use EnableCap.LogicOp or EnableCap.IndexLogicOp, only indexed color buffers (8 Bit) are affected.
