@@ -10,6 +10,7 @@ This manual is written in a way that allows skipping from section to section as 
 
 It is our hope that the time invested reading this book will be paid back in full. So let's get started!
 
+* [[Table of Contents]]
 * Chapter 0: [[Learn OpenTK in 15']]
 * Chapter 1: [[Installation]]
 * Chapter 2: [[Introduction to OpenTK]]
