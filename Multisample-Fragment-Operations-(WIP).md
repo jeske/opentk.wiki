@@ -17,9 +17,10 @@ There are three OpenGL states related to alpha-to-coverage, they are controlled 
 ### GL.SampleCoverage
 
 The values set by the command `GL.SampleCoverage(value, invert)` are only used when EnableCap.SampleCoverage is enabled.
-value is a single-precision float used to specify the Alpha value used to create the coverage bitmask.
-invert is a boolean toggle to control whether the bitmask is bitwise inverted before the AND operation.
-State Queries
+* `value` is a single-precision float used to specify the Alpha value used to create the coverage bitmask.
+* `invert` is a boolean toggle to control whether the bitmask is bitwise inverted before the AND operation.
+
+### State Queries
 
 The states of EnableCap.Multisample, EnableCap.SampleAlphaToCoverage, EnableCap.SampleCoverage and EnableCap.AlphaToOne can be queried with Result = GL.IsEnabled cap
 
